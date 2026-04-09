@@ -17,24 +17,24 @@ def crime_locator():
 
 
 
-from prediction import *
-from werkzeug.utils import secure_filename
-@app.route('/crime-predictor.html', methods = ['GET', 'POST'])
-def crime_predictor():
-    if request.method == 'POST':
-        f = request.files['file']
-        f.save(secure_filename(f.filename))
-        print('file uploaded successfully')
-    return render_template('crime-predictor.html')
+# from prediction import *
+# from werkzeug.utils import secure_filename
+# @app.route('/crime-predictor.html', methods = ['GET', 'POST'])
+# def crime_predictor():
+#     if request.method == 'POST':
+#         f = request.files['file']
+#         f.save(secure_filename(f.filename))
+#         print('file uploaded successfully')
+#     return render_template('crime-predictor.html')
 
-@app.route('/uploader', methods = ['GET', 'POST'])
-def upload_file():
-    if request.method == 'POST':
-      f = request.files['file']
-      f.save(secure_filename(f.filename))
-      #return 'file uploaded successfully'
-      predictfun()
-    return render_template('crime-predictor.html')
+# @app.route('/uploader', methods = ['GET', 'POST'])
+# def upload_file():
+#     if request.method == 'POST':
+#       f = request.files['file']
+#       f.save(secure_filename(f.filename))
+#       #return 'file uploaded successfully'
+#       predictfun()
+#     return render_template('crime-predictor.html')
       
 
 @app.route('/feed.html')
